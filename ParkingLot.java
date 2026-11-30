@@ -19,6 +19,11 @@ public class ParkingLot {
     //      suma de las esperas en milisegundos (variables atómicas); coches que han entrado por
     //      cada puerta (ConcurrentHashMap)
 
+    private AtomicInteger inside = new AtomicInteger(0);
+    private AtomicInteger waiting = new AtomicInteger(0);
+    private AtomicInteger servedCars = new AtomicInteger(0);
+    private AtomicInteger totalWaitMs = new AtomicInteger(0);
+    private Map<String, Integer> carsByGate = new ConcurrentHashMap<>();
     public ParkingLot(int capacity) {
         this.capacity = capacity;
         this.semaphore = new Semaphore(capacity);
@@ -32,9 +37,16 @@ public class ParkingLot {
     public void enter(String car, String gate) throws InterruptedException {
         // TODO fase 1: escribir con ParkingSimulation.log() que el coche entra por esa puerta
         // TODO fase 2: antes de entrar, esperar a que haya una plaza libre
+        // TODO fase 3: actualizar las estadísticas
+        int START = (int)System.currentTimeMillis();
+
         semaphore.acquire();
         ParkingSimulation.log(car + " entra por la puerta: " + gate);
-        // TODO fase 3: actualizar las estadísticas
+
+        int FINIS = (int)System.currentTimeMillis();
+        int waitMs = FINIS - START;
+        totalWaitMs.addAndGet(waitMs);
+        carsByGate.merge(gate,1,(beforeG, newG) -> beforeG + newG);
     }
 
     /** El coche deja libre su plaza. */
@@ -44,6 +56,7 @@ public class ParkingLot {
         // TODO fase 2: después, dejar libre la plaza
         semaphore.release();
         // TODO fase 3: actualizar las estadísticas
+        servedCars.incrementAndGet();
     }
 
     public int getCapacity() {
@@ -52,7 +65,7 @@ public class ParkingLot {
 
     public int getInside() {
         // TODO fase 3
-        return 0;  // provisional, para que compile
+        return 0;
     }
 
     public int getWaiting() {

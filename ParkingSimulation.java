@@ -50,6 +50,7 @@ public class ParkingSimulation {
         // TODO fase 4: con otro try-with-resources que envuelva al anterior, un
         //      ScheduledExecutorService que llame a report(lot) cada segundo.
         // TODO fase 3: cuando se hayan ido todos los coches, printSummary(lot).
+        printSummary(lot);
     }
 
     /** Lo que hace cada coche: entra, aparca stayMs milisegundos y sale. */
@@ -78,6 +79,12 @@ public class ParkingSimulation {
     static void printSummary(ParkingLot lot) {
         // TODO fase 3: coches que han aparcado (de CARS), coches por puerta, espera media en ms y
         //      cuántos hay dentro y esperando al terminar (tiene que ser 0 y 0)
+        System.out.printf("%s/n %s/n %s/n %s/n %s/n",
+                "Coches servidos: " + lot.getServedCars(),
+                "Coches por puerta: " + lot.getCarsByGate(),
+                "Espera total: " + lot.getTotalWaitMs(),
+                "Coches dentro: " + lot.getInside(),
+                "Coches esperando: " + lot.getWaiting());
     }
 
     /** Escribe un mensaje con los milisegundos desde el inicio y el nombre del hilo. Ya está hecho. */
