@@ -8,11 +8,11 @@
 
 ## Grupo
 
-| Nombre | Qué ha hecho |
-|---|---|
-| [Nombre y apellidos] | [Clases, fases o partes del README de las que se ha encargado] |
-| [Nombre y apellidos] | [...] |
-| [Nombre y apellidos] | [...] |
+| Nombre      | Qué ha hecho |
+|-------------|--------------|
+| Miguel Cruz | Fase 1, 2, 5 |
+| Erik Calina | Fase 3, 5    |
+| Victor      | Fase 4, 5    |
 
 ## Cómo se ejecuta
 
