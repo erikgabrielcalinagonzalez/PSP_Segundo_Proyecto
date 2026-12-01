@@ -1,3 +1,4 @@
+import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Semaphore;
@@ -19,8 +20,8 @@ public class ParkingLot {
     //      suma de las esperas en milisegundos (variables atómicas); coches que han entrado por
     //      cada puerta (ConcurrentHashMap)
 
-    private AtomicInteger inside = new AtomicInteger(0);
-    private AtomicInteger waiting = new AtomicInteger(0);
+    private AtomicInteger insideCars = new AtomicInteger(0);
+    private AtomicInteger waitingCars = new AtomicInteger(0);
     private AtomicInteger servedCars = new AtomicInteger(0);
     private AtomicInteger totalWaitMs = new AtomicInteger(0);
     private Map<String, Integer> carsByGate = new ConcurrentHashMap<>();
@@ -38,14 +39,21 @@ public class ParkingLot {
         // TODO fase 1: escribir con ParkingSimulation.log() que el coche entra por esa puerta
         // TODO fase 2: antes de entrar, esperar a que haya una plaza libre
         // TODO fase 3: actualizar las estadísticas
-        int START = (int)System.currentTimeMillis();
+        long START = System.currentTimeMillis();
 
-        semaphore.acquire();
         ParkingSimulation.log(car + " entra por la puerta: " + gate);
+        waitingCars.incrementAndGet();
 
-        int FINIS = (int)System.currentTimeMillis();
-        int waitMs = FINIS - START;
-        totalWaitMs.addAndGet(waitMs);
+        try {
+            semaphore.acquire();
+        } finally {
+            waitingCars.decrementAndGet();
+        }
+
+        long FINIS = System.currentTimeMillis();
+        long waitMs = FINIS - START;
+        insideCars.incrementAndGet();
+        totalWaitMs.addAndGet((int)waitMs);
         carsByGate.merge(gate,1,(beforeG, newG) -> beforeG + newG);
     }
 
@@ -57,6 +65,7 @@ public class ParkingLot {
         semaphore.release();
         // TODO fase 3: actualizar las estadísticas
         servedCars.incrementAndGet();
+        insideCars.decrementAndGet();
     }
 
     public int getCapacity() {
@@ -65,26 +74,26 @@ public class ParkingLot {
 
     public int getInside() {
         // TODO fase 3
-        return 0;
+        return insideCars.get();
     }
 
     public int getWaiting() {
         // TODO fase 3
-        return 0;  // provisional, para que compile
+        return waitingCars.get();  // provisional, para que compile
     }
 
     public int getServedCars() {
         // TODO fase 3
-        return 0;  // provisional, para que compile
+        return servedCars.get();  // provisional, para que compile
     }
 
     public long getTotalWaitMs() {
         // TODO fase 3
-        return 0;  // provisional, para que compile
+        return totalWaitMs.get();  // provisional, para que compile
     }
 
     public Map<String, Integer> getCarsByGate() {
         // TODO fase 3
-        return Map.of();  // provisional, para que compile
+        return new HashMap<>(carsByGate);  // provisional, para que compile
     }
 }

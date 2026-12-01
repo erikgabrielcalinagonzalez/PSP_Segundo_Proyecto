@@ -79,10 +79,11 @@ public class ParkingSimulation {
     static void printSummary(ParkingLot lot) {
         // TODO fase 3: coches que han aparcado (de CARS), coches por puerta, espera media en ms y
         //      cuántos hay dentro y esperando al terminar (tiene que ser 0 y 0)
-        System.out.printf("%s/n %s/n %s/n %s/n %s/n",
+        double media = lot.getServedCars() == 0 ? 0 : (double) lot.getTotalWaitMs() / lot.getServedCars();
+        System.out.printf("%s%n%s%n%s%n%s%n%s%n",
                 "Coches servidos: " + lot.getServedCars(),
                 "Coches por puerta: " + lot.getCarsByGate(),
-                "Espera total: " + lot.getTotalWaitMs(),
+                "Espera media de coches: " + String.format("%.2f ms", media),
                 "Coches dentro: " + lot.getInside(),
                 "Coches esperando: " + lot.getWaiting());
     }
