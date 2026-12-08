@@ -10,9 +10,9 @@
 
 | Nombre      | Qué ha hecho |
 |-------------|--------------|
-| Miguel Cruz | Fase 1, 2, 5 |
-| Erik Calina | Fase 3, 5    |
-| Victor      | Fase 4, 5    |
+| Miguel Cruz | Clases ParkingSimulation, ParkingLot, Fase 1, 2, 5, Relleno de README en grupo    |
+| Erik Calina | Clases ParkingSimulation, ParkingLot, Fase 3, 5, Relleno de README en grupo |
+| Victor Martínez | Clase ParkingSimulation, Fase 4, 5, Relleno de README en grupo    | 
 
 ## Cómo se ejecuta
 
